@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Weak Complexity Rank One Does Not Imply Real Rank Zero (Jaime–Willett Question 6.5)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving that there exists a separable unital
+    C*-algebra of weak complexity rank at most one that does not have real rank zero.
+    This resolves in the negative the weak complexity rank half of Question 6.5 of A. Jaime and
+    R. Willett (*Complexity rank for C*-algebras*, Münster J. Math. 16 (2023), 51–94,
+    arXiv:2205.04704), which asked whether (weak) complexity rank at most one implies real rank
+    zero in general. For complexity rank (with intersection compatibility), Q. An and Z. Liu
+    (arXiv:2608.12089, Theorem 4.1) established a positive answer and noted in Remark 4.2 that
+    whether weak complexity rank at most one implies real rank zero remained open.
+    In particular, the formalized counterexample shows that simplicity cannot be dropped from
+    Jaime and Willett's theorem that every simple separable unital C*-algebra of weak complexity
+    rank at most one has real rank zero, and that real rank zero is not necessary for weak
+    complexity rank at most one.
+    `Challenge.lean` defines `WeakComplexityRankLEOne` (Jaime–Willett, Definition 1.3) and
+    `RealRankZero` (Brown–Pedersen, 1991, Theorem 2.6) directly on Mathlib's `CStarAlgebra`
+    interface—both explicitly audited in `comparator.json`—and states the headline theorem
+    `exists_weakComplexityRankLEOne_not_realRankZero`.
+    Scope boundary: the theorem establishes existence of a separable unital counterexample;
+    downstream literature consequences (such as non-simplicity via Jaime–Willett's simple-case
+    theorem or failure of complexity rank one via An–Liu's theorem) are not formalized here, and
+    this non-simple counterexample does not decide any case of the Universal Coefficient Theorem
+    (UCT) problem.
+    `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 6 internal
+    modules under `WeakComplexityRankRealRankImpl/` with zero `sorry` outside Challenge.lean,
+    zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three
+    standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.OA
+  msc2020:
+    - "46L05"
+    - "46L35"
+    - "46L85"
+sources:
+  - title: "Weak complexity rank one does not imply real rank zero (TruthMines/WeakComplexityRankRealRank)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/a0f9e0e9c5454ee335e767c49983b07eea4f9ac0/TruthMines/WeakComplexityRankRealRank"
+    location: "GitHub repository tomato414941/truth-mines, commit a0f9e0e9c5454ee335e767c49983b07eea4f9ac0 (2026-12-22)"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Earlier pinned Lean 4.35.0 development by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) that first presented the machine-checked proof in
+      `TruthMines.WeakComplexityRankRealRank.Main`. This standalone submission adapts that upstream
+      development by carrying forward the exact 6-module transitive import closure into the
+      standalone `WeakComplexityRankRealRankImpl` library under MIT licensing and isolating the two
+      audited definitions and headline theorem in `Challenge.lean` for Palomar Comparator
+      verification (also documented in `related_formalizations`).
+  - title: "Complexity rank for C*-algebras"
+    type: paper
+    id: "doi:10.17879/51009606099"
+    location: "Münster Journal of Mathematics 16 (2023), 51-94 (arXiv:2205.04704), Definition 1.3, Theorem 3.2, Proposition 3.11, and Question 6.5"
+    authors:
+      - Arturo Jaime
+      - Rufus Willett
+    relationship: background
+    note: >-
+      Introduces weak complexity rank (Definition 1.3), proves that simple separable unital
+      C*-algebras of weak complexity rank at most one have real rank zero, and poses Question 6.5
+      asking whether (weak) complexity rank at most one implies real rank zero in general.
+  - title: "Complexity rank one implies real rank zero"
+    type: paper
+    id: "arxiv:2608.12089"
+    location: "arXiv:2608.12089 (2026), Theorem 4.1 and Remark 4.2"
+    authors:
+      - Qingnan An
+      - Zhichao Liu
+    relationship: background
+    note: >-
+      Proves that complexity rank at most one implies real rank zero (Theorem 4.1) and explicitly
+      notes in Remark 4.2 that whether weak complexity rank at most one implies real rank zero
+      remained open.
+  - title: "C*-algebras of real rank zero"
+    type: paper
+    id: "doi:10.1016/0022-1236(91)90056-B"
+    location: "Journal of Functional Analysis 99(1) (1991), 131-149, Theorem 2.6"
+    authors:
+      - Lawrence G. Brown
+      - Gert K. Pedersen
+    relationship: background
+    note: >-
+      Introduces real rank zero for C*-algebras and establishes its characterization via norm
+      density of self-adjoint elements with finite spectrum (Theorem 2.6), which is the definition
+      formalized in `RealRankZero`.
+  - title: "The Universal Coefficient Theorem for C*-Algebras with Finite Complexity"
+    type: book
+    id: "doi:10.4171/MEMS/8"
+    location: "Memoirs of the European Mathematical Society 8 (2024), EMS Press (arXiv:2104.10766)"
+    authors:
+      - Rufus Willett
+      - Guoliang Yu
+    relationship: background
+    note: >-
+      Introduces decomposability and finite complexity for unital C*-algebras and establishes the
+      relation between complexity rank and the Universal Coefficient Theorem (UCT).
+  - title: "The nuclear dimension of C*-algebras"
+    type: paper
+    id: "doi:10.1016/j.aim.2009.12.005"
+    location: "Advances in Mathematics 224 (2010), 461-498 (arXiv:0903.4914)"
+    authors:
+      - Wilhelm Winter
+      - Joachim Zacharias
+    relationship: background
+    note: >-
+      Introduces nuclear dimension for C*-algebras, closely linked to weak complexity rank in
+      Jaime and Willett (2023).
+related_formalizations:
+  - id: https://github.com/tomato414941/truth-mines/tree/a0f9e0e9c5454ee335e767c49983b07eea4f9ac0/TruthMines/WeakComplexityRankRealRank
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit
+      a0f9e0e9c5454ee335e767c49983b07eea4f9ac0), carrying forward all 6 modules in the transitive
+      import closure of `TruthMines.WeakComplexityRankRealRank.Main` into the standalone
+      `WeakComplexityRankRealRankImpl` namespace under MIT licensing and exposing the two audited
+      definitions and headline theorem in `Challenge.lean` for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of `WeakComplexityRankLEOne`, `RealRankZero`,
+    and `exists_weakComplexityRankLEOne_not_realRankZero` in Challenge.lean, with zero `sorry`
+    outside Challenge.lean, zero `native_decide`, zero `_private` constants in Challenge.lean, and
+    strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Out of
+    scope: downstream unformalized literature consequences (non-simplicity, failure of complexity
+    rank one) and the Universal Coefficient Theorem (UCT) problem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof development and initial Lean 4
+        formalization using Claude Opus 5.6 (as recorded in the upstream development repository
+        tomato414941/truth-mines, TruthMines/WeakComplexityRankRealRank at commit
+        a0f9e0e9c5454ee335e767c49983b07eea4f9ac0); and (2) Antigravity agent sessions on
+        2026-12-22 carrying out standalone MIT packaging, namespace isolation of the 6-module
+        transitive closure, `Challenge.lean` specification extraction, live citation and Palomar
+        Registry checks, deterministic hygiene auditing, and mechanical preflight verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that both audited definitions and the headline theorem in Solution.lean match
+    Challenge.lean using only the permitted standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`). Literature searches and prior-art checks are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Three modeling and scope details deserve explicit disclosure:
+    (1) Positivity and finite-dimensional C*-subalgebras in `WeakComplexityRankLEOne`: positivity
+    of `h` is expressed as `∃ k : A, h = star k * k`, which is equivalent to the standard
+    C*-algebra positivity condition `h ≥ 0`; finite-dimensional unital C*-subalgebras are modeled
+    as `C : StarSubalgebra ℂ A` with `FiniteDimensional ℂ C`, since every `StarSubalgebra ℂ A`
+    contains `1_A` and every finite-dimensional subspace of a Hausdorff complex normed space is
+    norm-closed.
+    (2) Real rank zero characterization in `RealRankZero`: `RealRankZero` formalizes norm density
+    of self-adjoint elements with finite spectrum in the set of self-adjoint elements of `A`, which
+    for unital C*-algebras is equivalent to the Brown–Pedersen (1991) definition of real rank zero
+    by Theorem 2.6 of Brown and Pedersen.
+    (3) Scope and prior-art boundary: the formalized theorem proves existence of a separable unital
+    C*-algebra with `WeakComplexityRankLEOne A` and `¬ RealRankZero A`. Literature corollaries
+    combining this theorem with Jaime–Willett (non-simplicity) or An–Liu (complexity rank > 1) are
+    not formalized, and the UCT problem is outside scope. Live queries against the Palomar Registry
+    on 2026-12-22 found zero existing entries on Jaime–Willett complexity rank; exhaustive
+    verification of global priority across all published or unpublished literature is not claimed.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: WeakComplexityRankRealRank
+  statements:
+    - source: "Jaime–Willett (2023), Definition 1.3: weak complexity rank at most one for unital C*-algebras"
+      lean: "WeakComplexityRankRealRank.WeakComplexityRankLEOne"
+      module: Challenge
+      status: definition
+    - source: "Brown–Pedersen (1991), Theorem 2.6: real rank zero for unital C*-algebras"
+      lean: "WeakComplexityRankRealRank.RealRankZero"
+      module: Challenge
+      status: definition
+    - source: "Negative resolution of the weak complexity rank half of Jaime–Willett Question 6.5: existence of a separable unital C*-algebra of weak complexity rank at most one that does not have real rank zero"
+      lean: "WeakComplexityRankRealRank.exists_weakComplexityRankLEOne_not_realRankZero"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."

@@ -1,0 +1,48 @@
+{
+  "title": "Weak Complexity Rank One Does Not Imply Real Rank Zero (Lean 4)",
+  "description": "Standalone MIT-licensed Lean 4.35.0 formalization over Mathlib proving that there exists a separable unital C*-algebra of weak complexity rank at most one that does not have real rank zero. Resolves in the negative the weak complexity rank half of Question 6.5 of A. Jaime and R. Willett (Munster J. Math. 16, 2023, arXiv:2205.04704), which remained open after Q. An and Z. Liu (arXiv:2608.12089) established that complexity rank one implies real rank zero.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "C*-algebra",
+    "weak complexity rank",
+    "complexity rank",
+    "real rank zero",
+    "operator algebras"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.17879/51009606099",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0022-1236(91)90056-B",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4171/MEMS/8",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.aim.2009.12.005",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2608.12089",
+      "relation": "cites",
+      "scheme": "arxiv"
+    }
+  ]
+}

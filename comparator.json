@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakComplexityRankRealRank.exists_weakComplexityRankLEOne_not_realRankZero"
+  ],
+  "definition_names": [
+    "WeakComplexityRankRealRank.WeakComplexityRankLEOne",
+    "WeakComplexityRankRealRank.RealRankZero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
